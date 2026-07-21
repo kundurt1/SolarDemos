@@ -1,0 +1,16 @@
+# TLM-1 telemetry module — vendor datasheet figures, revision A.
+#
+# A procedure input, versioned next to the procedure that uses it rather than
+# buried in harness code. TP-004 compares measured current against these numbers,
+# so which revision was used is part of what a TP-004 report means.
+
+revision = "A"
+issued = "2025-11-03"
+part = "TLM-1"
+note = "Typical values at 3.3 V, 25 °C. Vendor does not publish min/max for TX."
+
+[current_ma]
+sleep = 1.2
+idle = 9.0
+rx = 34.5
+tx = 128.0

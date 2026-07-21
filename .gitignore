@@ -1,0 +1,41 @@
+# Top-level ignore for the SolarDemos monorepo. Each demo also keeps its own
+# local .gitignore (kept as-is after unification); this file consolidates the
+# same rules so they apply repo-wide regardless of which demo you're in.
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+.venv/
+venv/
+.mypy_cache/
+.ruff_cache/
+.pytest_cache/
+.hypothesis/
+.python-version
+
+# Generated data & run artifacts (regenerate with each demo's own make/CLI targets)
+out/
+runs/
+data/synthetic/
+*.pt
+*.joblib
+
+# node-framework (C/FreeRTOS) build output
+build/
+*.o
+*.d
+*.dSYM/
+
+# OS
+.DS_Store
+
+# --------------------------------------------------------------------------
+# Deliberately NOT ignored -- these are committed deliverables, not scratch:
+#   bench-validation/reports/                (signed reports incl. a real failure)
+#   anomaly-detection/docs/RESULTS.md, docs/figs/
+#   range-model/docs/RESULTS.md, docs/error_vs_horizon.png
+#   can-decoder/data/captures/*.asc          (a committed synthetic capture)
+#   node-framework/docs/ARCHITECTURE.md
+# --------------------------------------------------------------------------

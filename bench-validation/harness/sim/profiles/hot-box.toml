@@ -1,0 +1,58 @@
+description = """\
+fw 1.2.0 with the watchdog fault that the 24h soak exposes. A TX-path busy-wait \
+starves the watchdog task; the hazard is small at room temperature and roughly \
+doubles per 10 C, so the board is fine on a 10-minute TP-001 and fails TP-002. \
+The cause is only visible in TP-005's die temperature -- which is the point."""
+firmware_version = "1.2.0"
+model = "TLM-1"
+default_channel = 11
+configured_channel = 42
+
+[link]
+tx_power_dbm = 14.0
+path_loss_db = 96.5
+noise_floor_dbm = -103.0
+sensitivity_knee_db = 8.0
+knee_sharpness = 1.1
+p_good_to_bad = 0.000301
+p_bad_to_good = 0.10
+bad_state_penalty_db = 14.0
+crc_error_fraction = 0.25
+reorder_prob = 0.0018
+reorder_delay_frames = 3
+temp_sensitivity_db_per_10c = 0.35
+
+[supply]
+nominal_v = 3.30
+drift_v_per_hour = 0.0
+ripple_v_rms = 0.015
+sag_per_100ma_v = 0.04
+brownout_threshold_v = 2.95
+brownout_hold_ms = 5.0
+boot_time_s = 0.8
+config_write_interval_s = 2.0
+config_write_window_s = 0.120
+config_atomic = false
+
+[thermal]
+tau_s = 240.0
+r_th_c_per_w = 38.0
+thermal_shutdown_c = 85.0
+throttle_c = 80.0
+
+[watchdog]
+# The fault. At 25 C this is one hang every ~7 days -- invisible on any short
+# test. Under sustained TX the die settles near 41 C in room ambient, where the
+# temp and duty factors together bring it to roughly one hang every 5 hours.
+# That is a 24h soak with several unplanned resets, and a 10-minute run that
+# looks perfect.
+base_hang_rate_per_hour = 0.017
+temp_coeff_per_10c = 2.1
+tx_duty_multiplier = 3.0
+timeout_s = 2.0
+ref_temp_c = 25.0
+
+[current]
+noise_ma = 0.6
+temp_coeff_pct_per_10c = 1.2
+supply_coeff_pct_per_100mv = 0.8

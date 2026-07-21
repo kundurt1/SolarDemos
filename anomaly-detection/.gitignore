@@ -1,0 +1,24 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+.mypy_cache/
+.ruff_cache/
+.pytest_cache/
+
+# Environments
+.venv/
+venv/
+
+# uv
+.python-version
+
+# Generated data & run artifacts (regenerate with `make data` / `make train`)
+data/synthetic/
+runs/
+*.pt
+*.joblib
+
+# OS
+.DS_Store

@@ -1,0 +1,15 @@
+# IsolationForest -- see models/isolation_forest.py:IsolationForestModel.
+# Usage: python -m models.train --model isolation_forest --config configs/isoforest.yaml
+model: isolation_forest
+params:
+  n_estimators: 200
+  max_samples: auto
+  contamination: auto
+  random_state: 0
+data_dir: data/synthetic
+rolling_window_samples: 60
+train_frac: 0.6
+val_frac: 0.2
+split_seed: 0
+run_name: isolation_forest
+runs_dir: runs

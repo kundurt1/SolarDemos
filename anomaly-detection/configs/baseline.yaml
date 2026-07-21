@@ -1,0 +1,12 @@
+# Fixed-threshold baseline -- see models/baseline.py:BaselineModel.
+# Usage: python -m models.train --model baseline --config configs/baseline.yaml
+model: baseline
+params:
+  percentile: 99.5
+data_dir: data/synthetic
+rolling_window_samples: 60
+train_frac: 0.6
+val_frac: 0.2
+split_seed: 0
+run_name: baseline
+runs_dir: runs

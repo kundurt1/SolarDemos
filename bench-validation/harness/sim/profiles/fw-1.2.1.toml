@@ -1,0 +1,59 @@
+description = """\
+fw 1.2.1 on the same marginal rail. Two fixes, both from committed failures: \
+A/B config slots with per-slot CRC (FU-001), and the TX busy-wait removed so \
+the watchdog task is no longer starved at high duty (FU-002). The rail is \
+exactly as bad as it was. Only the firmware changed."""
+firmware_version = "1.2.1"
+model = "TLM-1"
+default_channel = 11
+configured_channel = 42
+
+[link]
+tx_power_dbm = 14.0
+path_loss_db = 96.5
+noise_floor_dbm = -103.0
+sensitivity_knee_db = 8.0
+knee_sharpness = 1.1
+p_good_to_bad = 0.000301
+p_bad_to_good = 0.10
+bad_state_penalty_db = 14.0
+crc_error_fraction = 0.25
+reorder_prob = 0.0018
+reorder_delay_frames = 3
+temp_sensitivity_db_per_10c = 0.35
+
+[supply]
+# Identical to marginal-supply. The rail was never the fix.
+nominal_v = 3.28
+drift_v_per_hour = 0.005
+ripple_v_rms = 0.022
+sag_per_100ma_v = 0.075
+brownout_threshold_v = 2.95
+brownout_hold_ms = 5.0
+boot_time_s = 0.8
+config_write_interval_s = 2.0
+config_write_window_s = 0.120
+# FU-001's fix. A/B slots with a monotonic counter and per-slot CRC: a torn
+# write can only damage the slot being written, and boot takes the newest slot
+# that passes CRC. There is no longer a window to land in.
+config_atomic = true
+
+[thermal]
+tau_s = 240.0
+r_th_c_per_w = 38.0
+thermal_shutdown_c = 85.0
+throttle_c = 80.0
+
+[watchdog]
+# FU-002's fix. The busy-wait is gone, so TX duty no longer starves the
+# watchdog task; what remains is the baseline hang rate of any real firmware.
+base_hang_rate_per_hour = 0.00005
+temp_coeff_per_10c = 2.1
+tx_duty_multiplier = 3.0
+timeout_s = 2.0
+ref_temp_c = 25.0
+
+[current]
+noise_ma = 0.6
+temp_coeff_pct_per_10c = 1.2
+supply_coeff_pct_per_100mv = 0.8

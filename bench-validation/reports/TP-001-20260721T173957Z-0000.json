@@ -1,0 +1,173 @@
+{
+  "counters": {
+    "link": {
+      "crc_fail": 15,
+      "delivered_in_order": 11926,
+      "delivered_unique": 11943,
+      "duplicates": 0,
+      "first_seq": 0,
+      "frames_seen": 11958,
+      "last_seq": 11999,
+      "late_beyond_window": 0,
+      "max_reorder_depth": 3,
+      "out_of_order": 17,
+      "sent": 12000
+    },
+    "uptime": null
+  },
+  "criteria": [
+    {
+      "id": "TP-001-C1",
+      "metric": "drop_rate_pct",
+      "note": "drop = packets sent minus distinct CRC-good arrivals, counted against harness-generated sequence numbers; a reordered packet is not a dropped packet",
+      "op": "<",
+      "statement": "Packet drop rate below 1% over sustained transmission",
+      "threshold": 1.0,
+      "unit": "%"
+    },
+    {
+      "id": "TP-001-C2",
+      "metric": "out_of_order_pct",
+      "note": "reordering is reported separately rather than folded into the drop rate",
+      "op": "<",
+      "statement": "Out-of-order delivery below 0.5% of packets sent",
+      "threshold": 0.5,
+      "unit": "%"
+    },
+    {
+      "id": "TP-001-C3",
+      "metric": "crc_fail_pct",
+      "note": "a corrupt frame arrived but delivered nothing; tracked apart from silent loss",
+      "op": "<",
+      "statement": "CRC failures below 0.5% of frames received",
+      "threshold": 0.5,
+      "unit": "%"
+    }
+  ],
+  "device": {
+    "firmware_version": "1.2.1",
+    "hardware_serial": null,
+    "kind": "simulated",
+    "model": "TLM-1"
+  },
+  "events": [],
+  "extra": {},
+  "generated_at": "2026-07-21T17:39:57.764113+00:00",
+  "metrics": {
+    "crc_fail_pct": 0.1254390366281987,
+    "delivered_unique": 11943,
+    "drop_rate_pct": 0.475,
+    "duplicate_pct": 0.0,
+    "in_order_rate_pct": 99.38333333333334,
+    "lost": 57,
+    "max_reorder_depth": 3,
+    "out_of_order_pct": 0.14166666666666666,
+    "sent": 12000
+  },
+  "procedure": {
+    "criteria_digest": "sha256:a116ebeb1c2a3fbf0289cea7e2325d40574341073ed0b86a705d9adecdbfd436",
+    "doc_path": "procedures/TP-001-packet-integrity.md",
+    "id": "TP-001",
+    "title": "Packet integrity \u2014 sustained TX drop rate",
+    "version": "1.0"
+  },
+  "provenance": {
+    "firmware_kind": "simulated",
+    "firmware_sha": "sha256:3ad3a88be074263a2cc21ea7531ff0cdded59b4df608d3a24c92b3778ad2ccf3",
+    "firmware_version": "1.2.1",
+    "harness_git_sha": "34c14fdbdf76f054e61ea9240eed1da464edabc2",
+    "harness_tree_clean": true,
+    "host": "Sravans-MacBook-Pro.local",
+    "platform": "macOS-26.5.1-arm64-arm-64bit",
+    "python_version": "3.11.15"
+  },
+  "results": [
+    {
+      "criterion_id": "TP-001-C1",
+      "detail": "observed drop_rate_pct = 0.475 %; required below 1 %",
+      "observed": 0.475,
+      "verdict": "pass"
+    },
+    {
+      "criterion_id": "TP-001-C2",
+      "detail": "observed out_of_order_pct = 0.14166666666666666 %; required below 0.5 %",
+      "observed": 0.14166666666666666,
+      "verdict": "pass"
+    },
+    {
+      "criterion_id": "TP-001-C3",
+      "detail": "observed crc_fail_pct = 0.1254390366281987 %; required below 0.5 %",
+      "observed": 0.1254390366281987,
+      "verdict": "pass"
+    }
+  ],
+  "run_id": "TP-001-20260721T173957Z-0000",
+  "schema_version": "1.0",
+  "series": [
+    {
+      "name": "drop_rate",
+      "t_s": [
+        0.0,
+        30.00000000000029,
+        60.049999999998725,
+        90.09999999999702,
+        120.14999999999532,
+        150.1499999999999,
+        180.1500000000067,
+        210.15000000001353,
+        240.15000000002036,
+        270.15000000002715,
+        300.15000000003397,
+        330.1500000000408,
+        360.1500000000476,
+        390.15000000005443,
+        420.15000000006125,
+        450.1500000000681,
+        480.1500000000749,
+        510.1500000000817,
+        540.2000000000564
+      ],
+      "unit": "%",
+      "values": [
+        3.826955074875208,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.5,
+        0.0,
+        3.8333333333333335,
+        0.0,
+        0.0,
+        0.16666666666666666,
+        0.0,
+        0.0,
+        1.1666666666666667,
+        0.0,
+        0.0
+      ]
+    }
+  ],
+  "signature": {
+    "algorithm": "sha256",
+    "content_hash": "sha256:8e79374ecaebe242a8aaa1fde90d8e80879bf76bc4b1494c0f1d610586077d57"
+  },
+  "sim": {
+    "profile": "nominal",
+    "profile_sha": "sha256:f6c3dceeeb253627211c9dcacdaaa8893c090155183a0acffd405bd1d0c41171",
+    "seed": 0
+  },
+  "time_basis": {
+    "compression_ratio": 14798.275420750891,
+    "duration_shortfall_s": 0.0,
+    "evidence_class": "engineering",
+    "mode": "compressed",
+    "nominal_duration_s": 600.0,
+    "observed_duration_s": 602.000000000002,
+    "wall_clock_duration_s": 0.04068041598657146
+  },
+  "verdict": "pass"
+}

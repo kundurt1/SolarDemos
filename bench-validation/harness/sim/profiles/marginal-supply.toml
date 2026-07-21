@@ -1,0 +1,56 @@
+description = """\
+Same board, same firmware, on a rail that sags. Models the car's real 12V bus \
+behind a regulator that is not as stiff as the datasheet implies. This is the \
+profile that finds the TP-006 config corruption -- not because the firmware is \
+different, but because the dips actually happen."""
+firmware_version = "1.2.0"
+model = "TLM-1"
+default_channel = 11
+configured_channel = 42
+
+[link]
+tx_power_dbm = 14.0
+path_loss_db = 96.5
+noise_floor_dbm = -103.0
+sensitivity_knee_db = 8.0
+knee_sharpness = 1.1
+p_good_to_bad = 0.000301
+p_bad_to_good = 0.10
+bad_state_penalty_db = 14.0
+crc_error_fraction = 0.25
+reorder_prob = 0.0018
+reorder_delay_frames = 3
+temp_sensitivity_db_per_10c = 0.35
+
+[supply]
+# The rail starts near nominal and gives up slowly over hours, and it sags
+# harder under TX load than a healthy one.
+nominal_v = 3.28
+drift_v_per_hour = 0.005
+ripple_v_rms = 0.022
+sag_per_100ma_v = 0.075
+brownout_threshold_v = 2.95
+brownout_hold_ms = 5.0
+boot_time_s = 0.8
+config_write_interval_s = 2.0
+config_write_window_s = 0.120
+# The bug. Config is one non-atomic EEPROM page; a dip inside the write tears it.
+config_atomic = false
+
+[thermal]
+tau_s = 240.0
+r_th_c_per_w = 38.0
+thermal_shutdown_c = 85.0
+throttle_c = 80.0
+
+[watchdog]
+base_hang_rate_per_hour = 0.004
+temp_coeff_per_10c = 2.1
+tx_duty_multiplier = 3.0
+timeout_s = 2.0
+ref_temp_c = 25.0
+
+[current]
+noise_ma = 0.6
+temp_coeff_pct_per_10c = 1.2
+supply_coeff_pct_per_100mv = 0.8

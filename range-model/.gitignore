@@ -1,0 +1,16 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+.mypy_cache/
+.ruff_cache/
+.pytest_cache/
+
+data/synthetic/
+out/
+
+# docs/RESULTS.md (and its embedded error_vs_horizon.png) is the project's
+# deliverable per CLAUDE.md — checked in, not ignored, unlike the generated
+# data/ and out/ artifacts above.
+
+.DS_Store

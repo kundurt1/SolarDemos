@@ -1,0 +1,74 @@
+VERSION ""
+
+NS_ :
+    NS_DESC_
+    CM_
+    BA_DEF_
+    BA_
+    VAL_
+    CAT_DEF_
+    CAT_
+    FILTER
+    BA_DEF_DEF_
+    EV_DATA_
+    ENVVAR_DATA_
+    SGTYPE_
+    SGTYPE_VAL_
+    BA_DEF_SGTYPE_
+    BA_SGTYPE_
+    SIG_TYPE_REF_
+    VAL_TABLE_
+    SIG_GROUP_
+    SIG_VALTYPE_
+    SIGTYPE_VALTYPE_
+    BO_TX_BU_
+    BA_DEF_REL_
+    BA_REL_
+    BA_DEF_DEF_REL_
+    BU_SG_REL_
+    BU_EV_REL_
+    BU_BO_REL_
+    SG_MUL_VAL_
+
+BS_:
+
+BU_: BMS MPPT MOTOR DRIVER PIT
+
+BO_ 256 BMS_PACK: 8 BMS
+ SG_ pack_voltage_v : 0|16@1+ (0.01,0) [0|500] "V" PIT
+ SG_ pack_current_a : 16|16@1- (0.1,0) [-500|500] "A" PIT
+ SG_ pack_temp_c : 32|8@1+ (1,-40) [-40|120] "degC" PIT
+ SG_ soc_pct : 40|8@1+ (0.5,0) [0|100] "%" PIT
+ SG_ bms_fault : 48|8@1+ (1,0) [0|255] "" PIT
+
+BO_ 257 BMS_CELLS: 8 BMS
+ SG_ cell_voltage_0 : 7|16@0+ (0.001,0) [0|5] "V" PIT
+ SG_ cell_voltage_1 : 23|16@0+ (0.001,0) [0|5] "V" PIT
+ SG_ cell_voltage_2 : 39|16@0+ (0.001,0) [0|5] "V" PIT
+ SG_ cell_voltage_3 : 55|16@0+ (0.001,0) [0|5] "V" PIT
+
+BO_ 512 MPPT_STRING_DETAIL: 8 MPPT
+ SG_ mppt_state M : 0|8@1+ (1,0) [0|2] "" PIT
+ SG_ string_0_v m0 : 8|16@1+ (0.01,0) [0|200] "V" PIT
+ SG_ string_0_i m0 : 24|16@1+ (0.01,0) [0|30] "A" PIT
+ SG_ string_1_v m1 : 8|16@1+ (0.01,0) [0|200] "V" PIT
+ SG_ string_1_i m1 : 24|16@1+ (0.01,0) [0|30] "A" PIT
+ SG_ string_2_v m2 : 8|16@1+ (0.01,0) [0|200] "V" PIT
+ SG_ string_2_i m2 : 24|16@1+ (0.01,0) [0|30] "A" PIT
+
+BO_ 768 MOTOR_STATUS: 8 MOTOR
+ SG_ rpm : 0|16@1+ (1,0) [0|8000] "rpm" PIT
+ SG_ motor_temp_c : 16|8@1+ (1,-40) [-40|150] "degC" PIT
+ SG_ bus_current_a : 24|16@1- (0.1,0) [-100|300] "A" PIT
+ SG_ controller_fault : 40|8@1+ (1,0) [0|255] "" PIT
+
+BO_ 1024 DRIVER_INPUT: 8 DRIVER
+ SG_ throttle_pct : 7|8@0+ (1,0) [0|100] "%" PIT
+ SG_ brake_pct : 15|8@0+ (1,0) [0|100] "%" PIT
+ SG_ drive_mode : 16|8@1+ (1,0) [0|3] "" PIT
+
+CM_ BO_ 256 "Battery pack summary: bulk voltage, current, temperature, state of charge.";
+CM_ BO_ 257 "Individual cell voltages (4-cell synthetic module) for imbalance detection.";
+CM_ BO_ 512 "MPPT string detail, multiplexed by mppt_state across the 3 solar strings.";
+CM_ BO_ 768 "Motor controller status.";
+CM_ BO_ 1024 "Driver pedal and drive-mode inputs.";

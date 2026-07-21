@@ -1,0 +1,51 @@
+# Synthetic telemetry generation config -- see data/config.py:GeneratorConfig.
+# Usage: python -m data.generator --config configs/data.yaml --out data/synthetic/
+seed: 0
+n_runs: 40
+dt_s: 1.0
+duration_min_s: 1200.0
+duration_max_s: 2400.0
+
+vehicle:
+  mass_kg: 250.0
+  v_max_mps: 22.0
+  a_accel_mps2: 1.4
+  a_brake_mps2: 2.0
+  crr: 0.01
+  cd_a: 0.60
+  air_density: 1.225
+  gravity: 9.81
+  regen_efficiency: 0.55
+
+pack:
+  n_cells: 32
+  v_min_cell: 3.0
+  v_max_cell: 4.15
+  capacity_ah: 90.0
+  r_int_ohm: 0.02
+  r_int_spread: 0.10
+  thermal_mass_j_per_k: 800.0
+  tau_cooling_s: 600.0
+  heat_coeff: 1.0
+  initial_soc: 0.85
+  initial_soc_spread: 0.01
+
+array:
+  n_strings: 4
+  isc_string_a: 3.0
+  irradiance_base_w_m2: 800.0
+  string_efficiency_spread: 0.05
+
+ambient:
+  ambient_start_c: 25.0
+  ambient_drift_c: 5.0
+  ambient_noise_std_c: 0.3
+  cloud_event_rate_per_hour: 3.0
+  cloud_dip_frac: 0.35
+  cloud_duration_s: 45.0
+
+fault_counts:
+  thermal_runaway: 2
+  current_spike: 2
+  cell_divergence: 2
+  string_dropout: 2

@@ -1,0 +1,701 @@
+{
+  "counters": {
+    "link": null,
+    "uptime": null
+  },
+  "criteria": [
+    {
+      "id": "TP-006-C1",
+      "metric": "max_recovery_time_s",
+      "note": "measured from supply restored to first correctly-sequenced packet received",
+      "op": "<=",
+      "statement": "Device recovers to a responsive state within 5 s of every supply dip",
+      "threshold": 5.0,
+      "unit": "s"
+    },
+    {
+      "id": "TP-006-C2",
+      "metric": "config_corruptions",
+      "note": "device-computed config CRC must match what the harness wrote. A device that boots to defaults after a dip is not recovered, it is merely running",
+      "op": "==",
+      "statement": "Stored configuration survives every dip intact",
+      "threshold": 0,
+      "unit": ""
+    },
+    {
+      "id": "TP-006-C3",
+      "metric": "failed_recoveries",
+      "note": "a dip the device never came back from is distinct from a slow recovery",
+      "op": "==",
+      "statement": "Device recovers from every dip \u2014 none left unresponsive",
+      "threshold": 0,
+      "unit": ""
+    },
+    {
+      "id": "TP-006-C4",
+      "metric": "wrong_channel_boots",
+      "note": "the failure mode this procedure exists to catch: a device that comes up healthy on the wrong channel looks fine on the bench and is silent on track",
+      "op": "==",
+      "statement": "Radio returns to the configured channel after every dip",
+      "threshold": 0,
+      "unit": ""
+    }
+  ],
+  "device": {
+    "firmware_version": "1.2.1",
+    "hardware_serial": null,
+    "kind": "simulated",
+    "model": "TLM-1"
+  },
+  "events": [
+    {
+      "detail": "dip 1: recovered in 0.80 s, config CRC match, channel 42",
+      "kind": "dip_ok",
+      "t_s": 5.619999999999999
+    },
+    {
+      "detail": "dip 2: recovered in 0.80 s, config CRC match, channel 42",
+      "kind": "dip_ok",
+      "t_s": 15.108041237113397
+    },
+    {
+      "detail": "dip 3: recovered in 0.80 s, config CRC match, channel 42",
+      "kind": "dip_ok",
+      "t_s": 22.864123711340213
+    },
+    {
+      "detail": "dip 4: recovered in 0.80 s, config CRC match, channel 42",
+      "kind": "dip_ok",
+      "t_s": 33.68824742268043
+    },
+    {
+      "detail": "dip 5: recovered in 0.80 s, config CRC match, channel 42",
+      "kind": "dip_ok",
+      "t_s": 42.780412371134
+    },
+    {
+      "detail": "dip 6: recovered in 0.80 s, config CRC match, channel 42",
+      "kind": "dip_ok",
+      "t_s": 50.140618556700964
+    },
+    {
+      "detail": "dip 7: recovered in 0.80 s, config CRC match, channel 42",
+      "kind": "dip_ok",
+      "t_s": 60.568865979381336
+    },
+    {
+      "detail": "dip 8: recovered in 0.80 s, config CRC match, channel 42",
+      "kind": "dip_ok",
+      "t_s": 69.2651546391751
+    },
+    {
+      "detail": "dip 9: recovered in 0.80 s, config CRC match, channel 42",
+      "kind": "dip_ok",
+      "t_s": 76.22948453608227
+    },
+    {
+      "detail": "dip 10: recovered in 0.80 s, config CRC match, channel 42",
+      "kind": "dip_ok",
+      "t_s": 86.26185567010283
+    },
+    {
+      "detail": "dip 11: recovered in 0.80 s, config CRC match, channel 42",
+      "kind": "dip_ok",
+      "t_s": 94.5622680412368
+    },
+    {
+      "detail": "dip 12: recovered in 0.80 s, config CRC match, channel 42",
+      "kind": "dip_ok",
+      "t_s": 101.13072164948417
+    },
+    {
+      "detail": "dip 13: recovered in 0.80 s, config CRC match, channel 42",
+      "kind": "dip_ok",
+      "t_s": 110.76721649484494
+    },
+    {
+      "detail": "dip 14: recovered in 0.80 s, config CRC match, channel 42",
+      "kind": "dip_ok",
+      "t_s": 118.67175257731913
+    },
+    {
+      "detail": "dip 15: recovered in 0.80 s, config CRC match, channel 42",
+      "kind": "dip_ok",
+      "t_s": 129.64432989690673
+    },
+    {
+      "detail": "dip 16: recovered in 0.80 s, config CRC match, channel 42",
+      "kind": "dip_ok",
+      "t_s": 138.88494845360796
+    },
+    {
+      "detail": "dip 17: recovered in 0.80 s, config CRC match, channel 42",
+      "kind": "dip_ok",
+      "t_s": 146.39360824742258
+    },
+    {
+      "detail": "dip 18: recovered in 0.80 s, config CRC match, channel 42",
+      "kind": "dip_ok",
+      "t_s": 156.9703092783506
+    },
+    {
+      "detail": "dip 19: recovered in 0.80 s, config CRC match, channel 42",
+      "kind": "dip_ok",
+      "t_s": 165.81505154639203
+    },
+    {
+      "detail": "dip 20: recovered in 0.80 s, config CRC match, channel 42",
+      "kind": "dip_ok",
+      "t_s": 172.92783505154685
+    },
+    {
+      "detail": "dip 21: recovered in 0.80 s, config CRC match, channel 42",
+      "kind": "dip_ok",
+      "t_s": 183.1086597938151
+    },
+    {
+      "detail": "dip 22: recovered in 0.80 s, config CRC match, channel 42",
+      "kind": "dip_ok",
+      "t_s": 191.55752577319672
+    },
+    {
+      "detail": "dip 23: recovered in 0.80 s, config CRC match, channel 42",
+      "kind": "dip_ok",
+      "t_s": 198.27443298969175
+    },
+    {
+      "detail": "dip 24: recovered in 0.80 s, config CRC match, channel 42",
+      "kind": "dip_ok",
+      "t_s": 208.0593814433002
+    },
+    {
+      "detail": "dip 25: recovered in 0.80 s, config CRC match, channel 42",
+      "kind": "dip_ok",
+      "t_s": 216.11237113402203
+    },
+    {
+      "detail": "dip 26: recovered in 0.80 s, config CRC match, channel 42",
+      "kind": "dip_ok",
+      "t_s": 227.23340206185728
+    },
+    {
+      "detail": "dip 27: recovered in 0.80 s, config CRC match, channel 42",
+      "kind": "dip_ok",
+      "t_s": 236.62247422680593
+    },
+    {
+      "detail": "dip 28: recovered in 0.80 s, config CRC match, channel 42",
+      "kind": "dip_ok",
+      "t_s": 244.27958762886797
+    },
+    {
+      "detail": "dip 29: recovered in 0.80 s, config CRC match, channel 42",
+      "kind": "dip_ok",
+      "t_s": 255.00474226804343
+    },
+    {
+      "detail": "dip 30: recovered in 0.80 s, config CRC match, channel 42",
+      "kind": "dip_ok",
+      "t_s": 263.99793814433224
+    },
+    {
+      "detail": "dip 31: recovered in 0.80 s, config CRC match, channel 42",
+      "kind": "dip_ok",
+      "t_s": 271.25917525773446
+    },
+    {
+      "detail": "dip 32: recovered in 0.80 s, config CRC match, channel 42",
+      "kind": "dip_ok",
+      "t_s": 281.58845360825006
+    },
+    {
+      "detail": "dip 33: recovered in 0.80 s, config CRC match, channel 42",
+      "kind": "dip_ok",
+      "t_s": 290.1857731958791
+    },
+    {
+      "detail": "dip 34: recovered in 0.80 s, config CRC match, channel 42",
+      "kind": "dip_ok",
+      "t_s": 297.05113402062153
+    },
+    {
+      "detail": "dip 35: recovered in 0.80 s, config CRC match, channel 42",
+      "kind": "dip_ok",
+      "t_s": 306.98453608247735
+    },
+    {
+      "detail": "dip 36: recovered in 0.80 s, config CRC match, channel 42",
+      "kind": "dip_ok",
+      "t_s": 315.1859793814466
+    },
+    {
+      "detail": "dip 37: recovered in 0.80 s, config CRC match, channel 42",
+      "kind": "dip_ok",
+      "t_s": 321.65546391752923
+    },
+    {
+      "detail": "dip 38: recovered in 0.80 s, config CRC match, channel 42",
+      "kind": "dip_ok",
+      "t_s": 331.19298969072526
+    },
+    {
+      "detail": "dip 39: recovered in 0.80 s, config CRC match, channel 42",
+      "kind": "dip_ok",
+      "t_s": 338.9985567010347
+    },
+    {
+      "detail": "dip 40: recovered in 0.80 s, config CRC match, channel 42",
+      "kind": "dip_ok",
+      "t_s": 349.87216494845757
+    },
+    {
+      "detail": "dip 41: recovered in 0.80 s, config CRC match, channel 42",
+      "kind": "dip_ok",
+      "t_s": 359.0138144329938
+    },
+    {
+      "detail": "dip 42: recovered in 0.80 s, config CRC match, channel 42",
+      "kind": "dip_ok",
+      "t_s": 366.42350515464346
+    },
+    {
+      "detail": "dip 43: recovered in 0.80 s, config CRC match, channel 42",
+      "kind": "dip_ok",
+      "t_s": 376.9012371134065
+    },
+    {
+      "detail": "dip 44: recovered in 0.80 s, config CRC match, channel 42",
+      "kind": "dip_ok",
+      "t_s": 385.64701030928296
+    },
+    {
+      "detail": "dip 45: recovered in 0.80 s, config CRC match, channel 42",
+      "kind": "dip_ok",
+      "t_s": 392.66082474227284
+    },
+    {
+      "detail": "dip 46: recovered in 0.80 s, config CRC match, channel 42",
+      "kind": "dip_ok",
+      "t_s": 402.7426804123761
+    },
+    {
+      "detail": "dip 47: recovered in 0.80 s, config CRC match, channel 42",
+      "kind": "dip_ok",
+      "t_s": 411.09257731959275
+    },
+    {
+      "detail": "dip 48: recovered in 0.80 s, config CRC match, channel 42",
+      "kind": "dip_ok",
+      "t_s": 417.71051546392283
+    },
+    {
+      "detail": "dip 49: recovered in 0.80 s, config CRC match, channel 42",
+      "kind": "dip_ok",
+      "t_s": 427.3964948453663
+    },
+    {
+      "detail": "dip 50: recovered in 0.80 s, config CRC match, channel 42",
+      "kind": "dip_ok",
+      "t_s": 435.35051546392316
+    }
+  ],
+  "extra": {
+    "config_corruptions": 0,
+    "configured_channel": 42,
+    "dip_duration_s": 0.02,
+    "dip_to_v": 2.8,
+    "dips_commanded": 50,
+    "expected_config_crc32": 3032181052,
+    "failed_recoveries": 0,
+    "first_corruption_dip": 0,
+    "max_recovery_time_s": 0.8000000000001819,
+    "mean_recovery_time_s": 0.8000000000001214,
+    "tear_events": 0,
+    "wrong_channel_boots": 0
+  },
+  "generated_at": "2026-07-21T17:40:23.980346+00:00",
+  "metrics": {
+    "config_corruptions": 0,
+    "dips_commanded": 50,
+    "failed_recoveries": 0,
+    "first_corruption_dip": 0,
+    "max_recovery_time_s": 0.8000000000001819,
+    "mean_recovery_time_s": 0.8000000000001214,
+    "tear_events": 0,
+    "wrong_channel_boots": 0
+  },
+  "procedure": {
+    "criteria_digest": "sha256:eed1a00e508c2ce34d65499c8b10a4db04aa71daece9273a813d240b968a58a5",
+    "doc_path": "procedures/TP-006-brownout-recovery.md",
+    "id": "TP-006",
+    "title": "Brownout recovery \u2014 supply dips below threshold",
+    "version": "1.0"
+  },
+  "provenance": {
+    "firmware_kind": "simulated",
+    "firmware_sha": "sha256:04744f4de6bdb04a850ed45b61379b1df27a437e593051099698869e19b261b0",
+    "firmware_version": "1.2.1",
+    "harness_git_sha": "34c14fdbdf76f054e61ea9240eed1da464edabc2",
+    "harness_tree_clean": true,
+    "host": "Sravans-MacBook-Pro.local",
+    "platform": "macOS-26.5.1-arm64-arm-64bit",
+    "python_version": "3.11.15"
+  },
+  "results": [
+    {
+      "criterion_id": "TP-006-C1",
+      "detail": "observed max_recovery_time_s = 0.8000000000001819 s; required at most 5 s",
+      "observed": 0.8000000000001819,
+      "verdict": "pass"
+    },
+    {
+      "criterion_id": "TP-006-C2",
+      "detail": "observed config_corruptions = 0; required equal to 0",
+      "observed": 0,
+      "verdict": "pass"
+    },
+    {
+      "criterion_id": "TP-006-C3",
+      "detail": "observed failed_recoveries = 0; required equal to 0",
+      "observed": 0,
+      "verdict": "pass"
+    },
+    {
+      "criterion_id": "TP-006-C4",
+      "detail": "observed wrong_channel_boots = 0; required equal to 0",
+      "observed": 0,
+      "verdict": "pass"
+    }
+  ],
+  "run_id": "TP-006-20260721T174023Z-2f1a",
+  "schema_version": "1.0",
+  "series": [
+    {
+      "name": "supply_v",
+      "t_s": [
+        5.6,
+        5.619999999999999,
+        6.419999999999996,
+        15.088041237113398,
+        15.108041237113397,
+        15.908041237113409,
+        22.844123711340213,
+        22.864123711340213,
+        23.664123711340224,
+        33.66824742268043,
+        33.68824742268043,
+        34.48824742268039,
+        42.760412371133995,
+        42.780412371134,
+        43.58041237113395,
+        50.12061855670096,
+        50.140618556700964,
+        50.94061855670092,
+        60.54886597938133,
+        60.568865979381336,
+        61.36886597938129,
+        69.2451546391751,
+        69.2651546391751,
+        70.06515463917505,
+        76.20948453608227,
+        76.22948453608227,
+        77.02948453608222,
+        86.24185567010284,
+        86.26185567010283,
+        87.06185567010279,
+        94.54226804123681,
+        94.5622680412368,
+        95.36226804123676,
+        101.11072164948418,
+        101.13072164948417,
+        101.93072164948413,
+        110.74721649484495,
+        110.76721649484494,
+        111.5672164948449,
+        118.65175257731913,
+        118.67175257731913,
+        119.47175257731908,
+        129.62432989690672,
+        129.64432989690673,
+        130.4443298969069,
+        138.86494845360795,
+        138.88494845360796,
+        139.68494845360814,
+        146.37360824742257,
+        146.39360824742258,
+        147.19360824742276,
+        156.9503092783506,
+        156.9703092783506,
+        157.7703092783508,
+        165.79505154639202,
+        165.81505154639203,
+        166.6150515463922,
+        172.90783505154684,
+        172.92783505154685,
+        173.72783505154703,
+        183.08865979381508,
+        183.1086597938151,
+        183.90865979381527,
+        191.5375257731967,
+        191.55752577319672,
+        192.3575257731969,
+        198.25443298969174,
+        198.27443298969175,
+        199.07443298969193,
+        208.0393814433002,
+        208.0593814433002,
+        208.85938144330038,
+        216.09237113402202,
+        216.11237113402203,
+        216.9123711340222,
+        227.21340206185727,
+        227.23340206185728,
+        228.03340206185746,
+        236.60247422680592,
+        236.62247422680593,
+        237.42247422680612,
+        244.25958762886796,
+        244.27958762886797,
+        245.07958762886815,
+        254.98474226804342,
+        255.00474226804343,
+        255.8047422680436,
+        263.97793814433226,
+        263.99793814433224,
+        264.7979381443324,
+        271.2391752577345,
+        271.25917525773446,
+        272.05917525773464,
+        281.5684536082501,
+        281.58845360825006,
+        282.38845360825024,
+        290.1657731958791,
+        290.1857731958791,
+        290.9857731958793,
+        297.03113402062155,
+        297.05113402062153,
+        297.8511340206217,
+        306.96453608247737,
+        306.98453608247735,
+        307.78453608247753,
+        315.1659793814466,
+        315.1859793814466,
+        315.9859793814468,
+        321.63546391752925,
+        321.65546391752923,
+        322.4554639175294,
+        331.1729896907253,
+        331.19298969072526,
+        331.99298969072544,
+        338.97855670103473,
+        338.9985567010347,
+        339.7985567010349,
+        349.8521649484576,
+        349.87216494845757,
+        350.67216494845775,
+        358.9938144329938,
+        359.0138144329938,
+        359.813814432994,
+        366.4035051546435,
+        366.42350515464346,
+        367.22350515464365,
+        376.88123711340654,
+        376.9012371134065,
+        377.7012371134067,
+        385.627010309283,
+        385.64701030928296,
+        386.44701030928314,
+        392.64082474227286,
+        392.66082474227284,
+        393.460824742273,
+        402.7226804123761,
+        402.7426804123761,
+        403.5426804123763,
+        411.07257731959277,
+        411.09257731959275,
+        411.89257731959293,
+        417.69051546392285,
+        417.71051546392283,
+        418.510515463923,
+        427.3764948453663,
+        427.3964948453663,
+        428.1964948453665,
+        435.3305154639232,
+        435.35051546392316,
+        436.15051546392334
+      ],
+      "unit": "V",
+      "values": [
+        3.1784378652148235,
+        2.8,
+        3.2805853404932837,
+        3.311808721017716,
+        2.8,
+        3.27348592028581,
+        3.276064750761419,
+        2.8,
+        3.270240263379484,
+        3.2956206228426597,
+        2.8,
+        3.274362282870376,
+        3.270585524013514,
+        2.8,
+        3.2723639886294955,
+        3.261841029826013,
+        2.8,
+        3.2653095806357584,
+        3.2790034777605856,
+        2.8,
+        3.236715883777978,
+        3.2954157223874816,
+        2.8,
+        3.295135653145174,
+        3.265458912932875,
+        2.8,
+        3.3222512638543704,
+        3.2768750839893985,
+        2.8,
+        3.3043586343329965,
+        3.244057734924616,
+        2.8,
+        3.2987742889226,
+        3.260780568805158,
+        2.8,
+        3.2673073679012647,
+        3.264356660712124,
+        2.8,
+        3.261674666371973,
+        3.244408817948028,
+        2.8,
+        3.2883195517050154,
+        3.2801480335911233,
+        2.8,
+        3.27609373083301,
+        3.285536877040438,
+        2.8,
+        3.23557869523812,
+        3.284420572800972,
+        2.8,
+        3.3086137742344506,
+        3.2909086932628755,
+        2.8,
+        3.287086136740086,
+        3.2720985175001163,
+        2.8,
+        3.293593413371773,
+        3.2827596189379245,
+        2.8,
+        3.2909342102810077,
+        3.3027604672094064,
+        2.8,
+        3.278165643478683,
+        3.3065350443909955,
+        2.8,
+        3.325074358955261,
+        3.2700756645527003,
+        2.8,
+        3.2751656488671954,
+        3.3003905634877806,
+        2.8,
+        3.256085164513593,
+        3.268976216850089,
+        2.8,
+        3.274136037696339,
+        3.2766826889672904,
+        2.8,
+        3.290440436840976,
+        3.2676357124534925,
+        2.8,
+        3.2632481305030443,
+        3.308921035489429,
+        2.8,
+        3.255607994587283,
+        3.2602728170575186,
+        2.8,
+        3.226615668426519,
+        3.2825074130878926,
+        2.8,
+        3.2958845494003586,
+        3.2509435937105797,
+        2.8,
+        3.2713960227798626,
+        3.2488202659309025,
+        2.8,
+        3.281543231067691,
+        3.268219024865755,
+        2.8,
+        3.286100915953622,
+        3.2616042912479166,
+        2.8,
+        3.2990380585032235,
+        3.2935237987323314,
+        2.8,
+        3.2857741093651227,
+        3.24317945601712,
+        2.8,
+        3.2525126216679907,
+        3.2723732424042478,
+        2.8,
+        3.258920195958842,
+        3.2858300981387303,
+        2.8,
+        3.255995435438248,
+        3.2649122466297587,
+        2.8,
+        3.2821200336321024,
+        3.2801097430887953,
+        2.8,
+        3.2460774573581723,
+        3.3044153230342435,
+        2.8,
+        3.2345557879728695,
+        3.272471602059404,
+        2.8,
+        3.225705310410119,
+        3.26852287273995,
+        2.8,
+        3.245789036088761,
+        3.2512992925601436,
+        2.8,
+        3.279093090470627,
+        3.232199451716777,
+        2.8,
+        3.239665331851957,
+        3.266110943956006,
+        2.8,
+        3.288371258565419,
+        3.2680948334406446,
+        2.8,
+        3.280740835268516,
+        3.25048954631963,
+        2.8,
+        3.235376312472928,
+        3.2565651012804695,
+        2.8,
+        3.2954819323149587,
+        3.2785638285544874,
+        2.8,
+        3.297886284736588
+      ]
+    }
+  ],
+  "signature": {
+    "algorithm": "sha256",
+    "content_hash": "sha256:c991407c0ecf947e7f5c7b382021240831e0d8e09a8b42492c8b9320baf9e4b9"
+  },
+  "sim": {
+    "profile": "fw-1.2.1",
+    "profile_sha": "sha256:9be037bf5b0fe4a48be604a0e9a51ed732f845a4f13b56ab92582df6f1772f62",
+    "seed": 12058
+  },
+  "time_basis": {
+    "compression_ratio": 225328.00478298566,
+    "duration_shortfall_s": 163.84948453607666,
+    "evidence_class": "engineering",
+    "mode": "compressed",
+    "nominal_duration_s": 600.0,
+    "observed_duration_s": 436.15051546392334,
+    "wall_clock_duration_s": 0.0019356249831616879
+  },
+  "verdict": "pass"
+}

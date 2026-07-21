@@ -1,0 +1,74 @@
+{
+  "fpr_budget": 0.01,
+  "dataset": {
+    "n_runs": 40,
+    "total_rows": 70199,
+    "positive_rate": 0.00974372854314164,
+    "n_train": 23,
+    "n_val": 6,
+    "n_test": 11,
+    "n_test_events": 4
+  },
+  "models": [
+    {
+      "model": "baseline",
+      "pr_auc": 0.3354031805380873,
+      "recall_at_fpr": 0.3050847457627119,
+      "false_alarms_per_hour": 4.75212672337929,
+      "event_detection_rate": 0.5,
+      "median_lead_time_min": -0.21666666666666667,
+      "detection_by_fault_type": {
+        "cell_divergence": 0.0,
+        "current_spike": 1.0,
+        "string_dropout": 1.0,
+        "thermal_runaway": 0.0
+      },
+      "threshold": 1.0981191038527565
+    },
+    {
+      "model": "isolation_forest",
+      "pr_auc": 0.04158018794594852,
+      "recall_at_fpr": 0.10734463276836158,
+      "false_alarms_per_hour": 8.096215899090643,
+      "event_detection_rate": 0.5,
+      "median_lead_time_min": 0.23333333333333334,
+      "detection_by_fault_type": {
+        "cell_divergence": 1.0,
+        "current_spike": 1.0,
+        "string_dropout": 0.0,
+        "thermal_runaway": 0.0
+      },
+      "threshold": 0.5514046298816401
+    },
+    {
+      "model": "residual",
+      "pr_auc": 0.35630507061000943,
+      "recall_at_fpr": 0.327683615819209,
+      "false_alarms_per_hour": 3.16808448225286,
+      "event_detection_rate": 0.75,
+      "median_lead_time_min": 0.15,
+      "detection_by_fault_type": {
+        "cell_divergence": 1.0,
+        "current_spike": 1.0,
+        "string_dropout": 1.0,
+        "thermal_runaway": 0.0
+      },
+      "threshold": 5.252166705323511
+    },
+    {
+      "model": "tcn",
+      "pr_auc": 0.5033137754720787,
+      "recall_at_fpr": 0.5480225988700564,
+      "false_alarms_per_hour": 13.728366089762394,
+      "event_detection_rate": 1.0,
+      "median_lead_time_min": 0.65,
+      "detection_by_fault_type": {
+        "cell_divergence": 1.0,
+        "current_spike": 1.0,
+        "string_dropout": 1.0,
+        "thermal_runaway": 1.0
+      },
+      "threshold": 5.438939087828819
+    }
+  ]
+}
